@@ -66,8 +66,8 @@ AI-Video-Assistant/
 ### 1. Clone the repository
 
 ```bash
-git clone <YOUR_GITHUB_REPOSITORY_URL>
-cd <YOUR_PROJECT_FOLDER>
+git git clone https://github.com/hitesh-singh12453/ai-video-assistant.git
+cd ai-video-assistant
 ```
 
 ### 2. Create a virtual environment

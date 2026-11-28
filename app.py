@@ -1,5 +1,12 @@
-
+import os
 import streamlit as st
+
+try:
+    for key in ["GOOGLE_API_KEY", "SARVAM_API_KEY"]:
+        if key in st.secrets:
+            os.environ[key] = st.secrets[key]
+except (FileNotFoundError, KeyError):
+    pass
 
 from main import run_pipeline
 from core.rag_engine import ask_question
