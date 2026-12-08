@@ -18,6 +18,7 @@ def download_youtube_audio(url :str) ->str:
             }
         ],
         "quiet": True,   # supress download progress in logs
+        "verbose": True,
         "remote_components": ["ejs:github"],
     }
     with yt_dlp.YoutubeDL(ydl_opts) as ydl:
