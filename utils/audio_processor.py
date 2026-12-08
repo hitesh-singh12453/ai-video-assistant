@@ -20,6 +20,7 @@ def download_youtube_audio(url :str) ->str:
         "quiet": True,   # supress download progress in logs
         "verbose": True,
         "remote_components": ["ejs:github"],
+        "force_ipv4": True,
     }
     with yt_dlp.YoutubeDL(ydl_opts) as ydl:
         print("Starting yt-dlp download...")
