@@ -21,6 +21,9 @@ def download_youtube_audio(url :str) ->str:
         "verbose": True,
         "remote_components": ["ejs:github"],
         "force_ipv4": True,
+        "extractor_args": {
+"youtube": ["player_client=visionos,override"]
+            },
     }
     with yt_dlp.YoutubeDL(ydl_opts) as ydl:
         print("Starting yt-dlp download...")
