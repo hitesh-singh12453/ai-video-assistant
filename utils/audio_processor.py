@@ -22,6 +22,7 @@ def download_youtube_audio(url :str) ->str:
         "remote_components": ["ejs:github"],
     }
     with yt_dlp.YoutubeDL(ydl_opts) as ydl:
+        print("Starting yt-dlp download...")
         info = ydl.extract_info(url, download=True)
         filename = ydl.prepare_filename(info).replace(".webm", ".wav").replace(".m4a", ".wav")
     return filename
