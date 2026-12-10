@@ -1,4 +1,5 @@
 import os
+import tempfile
 import streamlit as st
 
 try:
@@ -240,7 +241,7 @@ with st.sidebar:
     st.markdown("### How it works")
 
     st.markdown("""
-    1. Enter a YouTube URL or local audio/video path.
+    1. Enter a YouTube URL or upload an audio/video file.
     2. Generate the transcript.
     3. Get an AI-powered summary.
     4. Extract important meeting insights.
@@ -280,24 +281,38 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 
+
 # --------------------------------------------------
 # VIDEO INPUT
 # --------------------------------------------------
-
 st.markdown("### Start a new analysis")
 
 with st.container(border=True):
-
     st.markdown("**Video or audio source**")
-    st.caption("Paste a YouTube URL or provide a local file path.")
 
     with st.form("video_form"):
-
-        source = st.text_input(
-            "Source",
-            placeholder="https://www.youtube.com/watch?v=... or D:\\videos\\meeting.mp4",
-            label_visibility="collapsed"
+        source_type = st.radio(
+            "Choose input method",
+            ["YouTube URL", "Upload file"],
+            horizontal=True
         )
+
+        uploaded_file = None
+        source = ""
+
+        if source_type == "YouTube URL":
+            source = st.text_input(
+                "YouTube URL",
+                placeholder="https://www.youtube.com/watch?v=..."
+            )
+        else:
+            uploaded_file = st.file_uploader(
+                "Upload audio or video",
+                type=[
+                    "mp3", "wav", "m4a", "mp4",
+                    "mpeg", "webm", "mov", "ogg", "flac"
+                ]
+            )
 
         language = st.selectbox(
             "Transcription language",
@@ -310,12 +325,27 @@ with st.container(border=True):
         )
 
     if submitted:
+        if source_type == "YouTube URL" and not source.strip():
+            st.warning("Please enter a YouTube URL.")
 
-        if not source.strip():
-            st.warning("Please enter a video URL or local file path.")
+        elif source_type == "Upload file" and uploaded_file is None:
+            st.warning("Please upload an audio or video file.")
 
         else:
+            temp_path = None
+
             try:
+                if source_type == "Upload file":
+                    suffix = os.path.splitext(uploaded_file.name)[1]
+
+                    with tempfile.NamedTemporaryFile(
+                        delete=False,
+                        suffix=suffix
+                    ) as temp_file:
+                        temp_file.write(uploaded_file.getbuffer())
+                        temp_path = temp_file.name
+                        source = temp_path
+
                 with st.spinner(
                     "Processing your video... This may take a few minutes."
                 ):
@@ -334,7 +364,9 @@ with st.container(border=True):
             except Exception as e:
                 st.error(f"Something went wrong: {e}")
 
-
+            finally:
+                if temp_path and os.path.exists(temp_path):
+                    os.remove(temp_path)
 # --------------------------------------------------
 # ANALYSIS RESULTS
 # --------------------------------------------------
