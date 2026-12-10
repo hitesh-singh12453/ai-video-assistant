@@ -10,6 +10,8 @@ def download_youtube_audio(url :str) ->str:
     ydl_opts = {                                # config of youtube vdo
         "format": "bestaudio/best",
         "outtmpl": output_path,
+        #debug
+        "remote_components": ["ejs:github"],
         "postprocessors": [
             {
                 "key": "FFmpegExtractAudio",
