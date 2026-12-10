@@ -11,6 +11,10 @@ except (FileNotFoundError, KeyError):
 from main import run_pipeline
 from core.rag_engine import ask_question
 
+# debug 
+import shutil
+print("DENO PATH:", shutil.which("deno"))
+#----
 
 # --------------------------------------------------
 # PAGE CONFIG
