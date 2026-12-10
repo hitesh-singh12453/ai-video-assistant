@@ -290,28 +290,32 @@ st.markdown("### Start a new analysis")
 with st.container(border=True):
     st.markdown("**Video or audio source**")
 
-    with st.form("video_form"):
-        source_type = st.radio(
-            "Choose input method",
-            ["YouTube URL", "Upload file"],
-            horizontal=True
+    source_type = st.radio(
+        "Choose input method",
+        ["YouTube URL", "Upload file"],
+        horizontal=True
+    )
+
+    uploaded_file = None
+    source = ""
+
+    if source_type == "Upload file":
+        uploaded_file = st.file_uploader(
+            "Upload audio or video",
+            type=[
+                "mp3", "wav", "m4a", "mp4",
+                "mpeg", "webm", "mov", "ogg", "flac"
+            ]
         )
 
-        uploaded_file = None
-        source = ""
+        if uploaded_file:
+            st.success(f"Selected: {uploaded_file.name}")
 
+    with st.form("video_form"):
         if source_type == "YouTube URL":
             source = st.text_input(
                 "YouTube URL",
                 placeholder="https://www.youtube.com/watch?v=..."
-            )
-        else:
-            uploaded_file = st.file_uploader(
-                "Upload audio or video",
-                type=[
-                    "mp3", "wav", "m4a", "mp4",
-                    "mpeg", "webm", "mov", "ogg", "flac"
-                ]
             )
 
         language = st.selectbox(
@@ -366,7 +370,7 @@ with st.container(border=True):
 
             finally:
                 if temp_path and os.path.exists(temp_path):
-                    os.remove(temp_path)
+                    os.remove(temp_path)        
 # --------------------------------------------------
 # ANALYSIS RESULTS
 # --------------------------------------------------
