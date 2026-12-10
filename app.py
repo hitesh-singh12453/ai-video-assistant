@@ -13,7 +13,7 @@ from core.rag_engine import ask_question
 
 # debug 
 import shutil
-print("DENO PATH:", shutil.which("deno"))
+print("DENO PATH:", shutil.which("deno"), flush=True)
 #----
 
 # --------------------------------------------------
