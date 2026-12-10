@@ -14,6 +14,7 @@ def download_youtube_audio(url :str) ->str:
         "remote_components": ["ejs:github"],
         "verbose": True,
         "quiet": False,
+        "force_ipv4": True,
         "postprocessors": [
             {
                 "key": "FFmpegExtractAudio",
