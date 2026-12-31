@@ -1,0 +1,37 @@
+[
+  {
+    "id": 1,
+    "question": "Why did the candidate take a career break?",
+    "expected_answer": "To prepare for competitive government exams because they wanted to contribute to the public sector."
+  },
+  {
+    "id": 2,
+    "question": "Why join the private sector after preparing for government jobs?",
+    "expected_answer": "The private sector offers opportunities for professional growth, and the candidate wants to apply their discipline, problem-solving and adaptability."
+  },
+  {
+    "id": 3,
+    "question": "How did the candidate stay motivated during preparation?",
+    "expected_answer": "By setting clear goals, creating daily routines, focusing on small milestones and reflecting on their purpose."
+  },
+  {
+    "id": 4,
+    "question": "How should the candidate reassure HR about rejoining the private sector?",
+    "expected_answer": "Confirm readiness and excitement to return, explain that they stayed updated with relevant skills, and demonstrate prioritization and commitment."
+  },
+  {
+    "id": 5,
+    "question": "What skills did the candidate develop during the career break?",
+    "expected_answer": "Time management and problem-solving, along with updated industry knowledge through online courses."
+  },
+  {
+    "id": 6,
+    "question": "Who is the speaker in the video?",
+    "expected_answer": "Bhavya Sharma."
+  },
+  {
+    "id": 7,
+    "question": "What transferable skills does the speaker mention?",
+    "expected_answer": "Discipline, problem-solving, time management and adaptability."
+  }
+]

@@ -48,3 +48,8 @@ chroma_db/
 *.pkl
 *.h5
 *.keras
+
+
+# Generated evaluation and RAG data
+vector_db/
+transcript.txt

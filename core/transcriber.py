@@ -122,4 +122,10 @@ def transcribe_all(chunks: list, language: str = "english") -> str:
 
     print("Transcription complete.")
 
+    # Save transcript to a text file
+    with open("transcript.txt", "w", encoding="utf-8") as f:
+        f.write(full_transcript)
+
+    print("Transcription complete. Transcript saved.")
+
     return full_transcript.strip()  
